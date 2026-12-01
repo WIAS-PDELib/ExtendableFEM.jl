@@ -37,7 +37,7 @@ The weak formulation characterizes ``(\mathbf{u},p,\mathbf{w},\lambda) \in V \ti
 	&& \quad \text{for all } \mathbf{z} \in W,\\
     (\mathbf{w} \cdot \mathbf{n}, \psi)_{\partial\Omega}
 	& = (\mathbf{u} \cdot \mathbf{n}, \psi)_{\partial\Omega}
-	&& \quad \text{for all } \mathbf{\psi} \in \Lambda
+	&& \quad \text{for all } \boldsymbol{\psi} \in \Lambda
 \end{aligned}
 ```
 Here, ``Bo``, ``\beta`` and ``\delta`` are dimensionless parameters
