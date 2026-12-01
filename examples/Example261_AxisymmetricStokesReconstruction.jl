@@ -3,65 +3,44 @@
 # 261 : Axisymmetric Stokes with Weighted Reconstruction
 ([source code](@__SOURCE_URL__))
 
-This example solves the axisymmetric Stokes problem with a manufactured solution via
-the 2.5D axisymmetric formulation that seeks a velocity ``\mathbf{u} = (u_r, u_z)``
-and pressure ``p`` such that
+This example solves the axisymmetric Stokes problem with a manufactured solution whose
+pressure behaves like ``r^s`` and thus has weak radial regularity. For the derivation of
+the axisymmetric formulation, which seeks a velocity ``\mathbf{u} = (u_r, u_z)`` and a
+pressure ``p`` on a 2D domain that is rotated around the axis ``r = 0``, we refer to
+[Example260](Example260_AxisymmetricNavierStokesProblem.md). The weak formulation reads
 ```math
 \begin{aligned}
-- \mu\left(\partial^2_r + r^{-1} \partial_r + \partial^2_z - r^{-2} \right) u_r
-+ \partial_r p & = \mathbf{f}_r\\
-- \mu\left(\partial^2_r + r^{-1} \partial_r + \partial^2_z \right) u_z
-+ \partial_z p & = \mathbf{f}_z\\
-(\partial_r + r^{-1})u_r + \partial_z u_z & = 0
-\end{aligned}
-```
-with exterior force ``\mathbf{f}`` and some viscosity parameter ``\mu``. The nonlinear convection term
-can be switched on via ``nonlinear = true``.
-
-The axisymmetric formulation assumes that the velocity in some
-3D-domain, that is obtained by rotation of a 2D domain ``\Omega``,
-only depends on the distance ``r`` to the rotation axis and the
-``z``-coordinate along it, but not on the angular coordinate
-of the cylindric coordinates.
-The implementation employs ``r``-dependent bilinear forms and a
-Cartesian grid for the 2D ``(r,z)`` domain that is assumed to be rotated
-around the ``r=0``-axis.
-
-This leads to the weak formulation
-```math
-\begin{aligned}
-a(u,v) - b(p,v) & = (f,v) \\
-         b(q,u) & = 0
+a(\mathbf{u},\mathbf{v}) - b(p,\mathbf{v}) & = (\mathbf{f},\mathbf{v}) \\
+         b(q,\mathbf{u}) & = 0
 \end{aligned}
 ```
 with the bilinear forms
 ```math
 \begin{aligned}
-a(u,v) := \int_{\Omega} \left( \nabla u : \nabla v + r^{-2} u_r v_r \right) r dr dz\\
-b(q,v) := \int_{\Omega} q \left( \mathrm{div}(v) + r^{-1} v_r \right) r dr dz
+a(\mathbf{u},\mathbf{v}) := \int_{\Omega} \left( \nabla \mathbf{u} : \nabla \mathbf{v} + r^{-2} u_r v_r \right) r dr dz\\
+b(q,\mathbf{v}) := \int_{\Omega} q \left( \mathrm{div}(\mathbf{v}) + r^{-1} v_r \right) r dr dz
 \end{aligned}
 ```
-where the usual Cartesian differential operators can be used. The factor ``2\pi`` from the
-integral over the rotation angle drops out on both sides. Note that the incompressibility
-constraint means that the ``r``-weighted velocity is divergence-free in the classical sense,
-``\\mathrm{div}(r \\mathbf{u}) = 0``. Consequently, traditional divergence-free finite element
-methods from the Cartesian setting -- even if inf-sup stable -- are in general not
-divergence-free in the axisymmetric formulation.
+where ``r`` is the distance to the rotation axis, the usual Cartesian differential operators
+can be used, and the factor ``2\pi`` from the integral over the rotation angle drops out.
+Note that the incompressibility constraint means that the ``r``-weighted velocity is
+divergence-free in the classical sense, ``\mathrm{div}(r \mathbf{u}) = 0``. Consequently,
+traditional divergence-free finite element methods from the Cartesian setting -- even if
+inf-sup stable -- are in general not divergence-free in the axisymmetric formulation.
 
 The weighted ``r`` motivates a weighted reconstruction operator
-``\\Pi : H1BR\\{2\\} \\to \\mathrm{BDM1}(H(\\mathrm{div}))``, which matches ``r``-weighted normal
-moment integrals at faces, and additionally ``r``-weighted volume moments. Applied to the
+``\Pi : H1BR\{2\} \to \mathrm{BDM1}(H(\mathrm{div}))``, which matches ``r``-weighted normal
+and tangential moment integrals at faces. Applied to the
 load term, it renders the right-hand side discretely ``r``-divergence-free, and hence makes
 the discretization and the error estimation pressure-robust. However, standard interpolation
 operators from the Cartesian setting lack properties that are needed to derive optimal
 consistency error estimates. Hence, in the modified variants the RT0/BDM1 basis functions
 are modified such that they vanish at the rotation axis ``r = 0`` (see reference below).
-Different variants of the reconstruction are compared for a manufactured solution whose
-pressure behaves like ``r^s`` and thus has weak radial regularity: ``:identity`` (no
-reconstruction, standard Galerkin), ``:rt`` and ``:bdm`` (reconstruction via unmodified
-RT0/BDM1 interpolation) and ``:rt_plus`` and ``:bdm_plus`` (modified variants whose
-reconstruction basis functions vanish at the rotation axis). All reconstruction variants
-are pressure-robust, but only the modified variants guarantee optimal convergence rates.
+The compared variants are ``:identity`` (no reconstruction, standard Galerkin), ``:rt`` and
+``:bdm`` (reconstruction via unmodified RT0/BDM1 interpolation) and ``:rt_plus`` and
+``:bdm_plus`` (modified variants whose reconstruction basis functions vanish at the rotation
+axis). All reconstruction variants are pressure-robust, but only the modified variants
+guarantee optimal convergence rates.
 
 !!! reference
 
