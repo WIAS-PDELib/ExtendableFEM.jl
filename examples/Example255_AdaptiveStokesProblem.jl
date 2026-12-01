@@ -9,8 +9,8 @@ the pressure by piecewise constants (``L2P0``). A reconstruction operator ``\Pi_
 renders the load term discretely divergence-free, and a pressure-robust residual-type a posteriori error
 estimator ``\eta`` drives adaptive mesh refinement. Its terms are the data term ``h^2\|\mathrm{curl}\,f\|``
 (alternatively ``h\|f\|`` without reconstruction), the consistency terms ``\|\mathrm{div}\,u_h\|`` and
-``\|\Delta u_h\|`` and the face jump terms ``\|\llbracket \nabla u_h\,n \rrbracket\|`` and
-``\|\llbracket \Delta u_h \cdot t \rrbracket\|``, each with the appropriate mesh-size weighting
+``\|\Delta u_h\|`` and the face jump terms ``\|[[\nabla u_h \cdot n]]\|`` and
+``\|[[\Delta u_h \cdot t]]\|``, each with the appropriate mesh-size weighting
 (see reference below for details). Since the load enters only through its curl, ``\eta`` (and hence the
 energy error bound) is independent of the viscosity ``\nu``.
 
