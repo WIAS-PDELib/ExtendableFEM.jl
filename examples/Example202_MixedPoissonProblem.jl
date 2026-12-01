@@ -3,12 +3,12 @@
 # 202 : Poisson-Problem (Mixed)
 ([source code](@__SOURCE_URL__))
 
-This example computes the solution ``u`` and its stress ``\mathbf{\sigma} := - \mu \nabla u``
+This example computes the solution ``u`` and its stress ``\boldsymbol{\sigma} := - \mu \nabla u``
 of the two-dimensional Poisson problem in the mixed form
 ```math
 \begin{aligned}
-\mathbf{\sigma} + \mu \nabla u &= 0\\
-\mathrm{div} \mathbf{\sigma} & = f \quad \text{in } \Omega
+\boldsymbol{\sigma} + \mu \nabla u &= 0\\
+\mathrm{div} \boldsymbol{\sigma} & = f \quad \text{in } \Omega
 \end{aligned}
 ```
 with right-hand side ``f(x,y) \equiv xy`` and homogeneous Dirichlet boundary conditions
