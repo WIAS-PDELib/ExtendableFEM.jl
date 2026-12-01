@@ -1,6 +1,13 @@
 # CHANGES
 
 
+## v1.14.0
+
+### Added
+  - new example `Example255_AdaptiveStokesProblem`: adaptive Stokes flow on an L-shaped domain with Bernardi-Raugel velocity / piecewise constant pressure, comparing a pressure-robust (reconstructed) load term and error estimator against their non-reconstructed counterparts
+  - `ItemIntegrator` can now be constructed without operator arguments (`ItemIntegrator(kernel!; resultdim = ..., quadorder = ...)`) for kernels that are fully defined in terms of `qpinfo`. Since nothing can be inferred in this case, `resultdim` and `quadorder` must be given explicitly, and the assembly grid is taken from the solution passed to `evaluate`/`evaluate!`
+
+
 ## v1.13.3
 
 ### Added
