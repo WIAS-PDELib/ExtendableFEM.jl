@@ -23,21 +23,21 @@ only depends on the distance ``r`` to the rotation axis and the
 ``z``-coordinate tangential to the x-axis, but not on the angular coordinate
 of the cylindric coordinates.
 The implementation employs ``r``-dependent bilinear forms and a
-Cartesian grid for the 2D ``(z,r)`` domain that is assumed to be rotated
+Cartesian grid for the 2D ``(r,z)`` domain that is assumed to be rotated
 around the ``r=0``-axis.
 
 This leads to the weak formulation
 ```math
 \begin{aligned}
-a(u,v) + b(p,v) & = (f,v) \\
-         b(q,u) & = 0
+a(\mathbf{u},\mathbf{v}) - b(p,\mathbf{v}) & = (\mathbf{f},\mathbf{v}) \\
+         b(q,\mathbf{u}) & = 0
 \end{aligned}
 ```
 with the bilinear forms
 ```math
 \begin{aligned}
-a(u,v) := \int_{\Omega} \left( \nabla u : \nabla v + r^{-2} u_r v_r \right) r dr dz\\
-b(q,v) := \int_{\Omega} q \left( \mathrm{div}(v) + r^{-1} u_r \right) r dr dz
+a(\mathbf{u},\mathbf{v}) := \int_{\Omega} \left( \nabla \mathbf{u} : \nabla \mathbf{v} + r^{-2} u_r v_r \right) r dr dz\\
+b(q,\mathbf{v}) := \int_{\Omega} q \left( \mathrm{div}(\mathbf{v}) + r^{-1} v_r \right) r dr dz
 \end{aligned}
 ```
 where the usual Cartesian differential operators can be used. The factor ``2\pi`` from the

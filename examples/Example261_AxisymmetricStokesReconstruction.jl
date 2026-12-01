@@ -10,15 +10,15 @@ pressure ``p`` on a 2D domain that is rotated around the axis ``r = 0``, we refe
 [Example260](Example260_AxisymmetricNavierStokesProblem.md). The weak formulation reads
 ```math
 \begin{aligned}
-a(u,v) - b(p,v) & = (f,v) \\
-         b(q,u) & = 0
+a(\mathbf{u},\mathbf{v}) - b(p,\mathbf{v}) & = (\mathbf{f},\mathbf{v}) \\
+         b(q,\mathbf{u}) & = 0
 \end{aligned}
 ```
 with the bilinear forms
 ```math
 \begin{aligned}
-a(u,v) := \int_{\Omega} \left( \nabla u : \nabla v + r^{-2} u_r v_r \right) r dr dz\\
-b(q,v) := \int_{\Omega} q \left( \mathrm{div}(v) + r^{-1} v_r \right) r dr dz
+a(\mathbf{u},\mathbf{v}) := \int_{\Omega} \left( \nabla \mathbf{u} : \nabla \mathbf{v} + r^{-2} u_r v_r \right) r dr dz\\
+b(q,\mathbf{v}) := \int_{\Omega} q \left( \mathrm{div}(\mathbf{v}) + r^{-1} v_r \right) r dr dz
 \end{aligned}
 ```
 where ``r`` is the distance to the rotation axis, the usual Cartesian differential operators
