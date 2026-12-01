@@ -4,15 +4,15 @@
 ([source code](@__SOURCE_URL__))
 
 Solves the Stokes problem ``-\nu \Delta u + \nabla p = f``, ``\nabla \cdot u = 0`` on an L-shaped domain
-with a singular manufactured solution. The velocity is discretized by Bernardi-Raugel elements (``H1BR{2}``),
-the pressure by piecewise constants (``L2P0``). A reconstruction operator ``\\Pi_H : H1BR{2} \\to RT_0(H({-}\\cdot))``
+with a singular manufactured solution. The velocity is discretized by Bernardi-Raugel elements (``H1BR\{2\}``),
+the pressure by piecewise constants (``L2P0``). A reconstruction operator ``\Pi_H : H1BR\{2\} \to RT_0(H(\mathrm{div}))``
 renders the load term discretely divergence-free, and a pressure-robust residual-type a posteriori error
-estimator ``\\eta`` drives adaptive mesh refinement. Its terms are the data term ``h^2\\|\\mathrm{curl}\\,f\\|``
-(alternatively ``h\\|f\\|`` without reconstruction), the consistency terms ``\\|\\mathrm{div}\\,u_h\\|`` and
-``\\|\\Delta u_h\\|`` and the face jump terms ``\\|\\llbracket \\nabla u_h\\,n \\rrbracket\\|`` and
-``\\|\\llbracket \\Delta u_h \\cdot t \\rrbracket\\|``, each with the appropriate mesh-size weighting
-(see reference below for details). Since the load enters only through its curl, ``\\eta`` (and hence the
-energy error bound) is independent of the viscosity ``\\nu``.
+estimator ``\eta`` drives adaptive mesh refinement. Its terms are the data term ``h^2\|\mathrm{curl}\,f\|``
+(alternatively ``h\|f\|`` without reconstruction), the consistency terms ``\|\mathrm{div}\,u_h\|`` and
+``\|\Delta u_h\|`` and the face jump terms ``\|\llbracket \nabla u_h\,n \rrbracket\|`` and
+``\|\llbracket \Delta u_h \cdot t \rrbracket\|``, each with the appropriate mesh-size weighting
+(see reference below for details). Since the load enters only through its curl, ``\eta`` (and hence the
+energy error bound) is independent of the viscosity ``\nu``.
 
 !!! reference
 
@@ -21,9 +21,9 @@ energy error bound) is independent of the viscosity ``\\nu``.
 	Numerische Mathematik 142, 713–748 (2019),\
 	[>Journal-Link<](https://doi.org/10.1007/s00211-019-01049-3)
 
-With ``\\nu`` small, running `main(; reconstruct = false)` demonstrates the effect of dropping the
+With ``\nu`` small, running `main(; reconstruct = false)` demonstrates the effect of dropping the
 reconstruction: the load term is not discretely divergence-free anymore, and the velocity error is
-polluted by the pressure oscillation ``\\nu^{-1}\\|p - \\Pi_0 p\\|``.
+polluted by the pressure oscillation ``\nu^{-1}\|p - \Pi_0 p\|``.
 
 The resulting solution, adaptive mesh and convergence history for the default parameters look like:
 
