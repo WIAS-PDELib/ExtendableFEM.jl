@@ -44,12 +44,12 @@ b(q,v) := \int_{\Omega} q \left( \mathrm{div}(v) + r^{-1} v_r \right) r dr dz
 where the usual Cartesian differential operators can be used. The factor ``2\pi`` from the
 integral over the rotation angle drops out on both sides. Note that the incompressibility
 constraint means that the ``r``-weighted velocity is divergence-free in the classical sense,
-``\\mathrm{div}(r \\mathbf{u}) = 0``. Consequently, traditional divergence-free finite element
+``\mathrm{div}(r \mathbf{u}) = 0``. Consequently, traditional divergence-free finite element
 methods from the Cartesian setting -- even if inf-sup stable -- are in general not
 divergence-free in the axisymmetric formulation.
 
 The weighted ``r`` motivates a weighted reconstruction operator
-``\\Pi : H1BR\\{2\\} \\to \\mathrm{BDM1}(H(\\mathrm{div}))``, which matches ``r``-weighted normal
+``\Pi : H1BR\{2\} \to \mathrm{BDM1}(H(\mathrm{div}))``, which matches ``r``-weighted normal
 moment integrals at faces, and additionally ``r``-weighted volume moments. Applied to the
 load term, it renders the right-hand side discretely ``r``-divergence-free, and hence makes
 the discretization and the error estimation pressure-robust. However, standard interpolation
