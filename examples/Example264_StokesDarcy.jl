@@ -34,8 +34,8 @@ p_\text{FF} - 2\mu \epsilon(\mathbf{u}_\text{FF}) \mathbf{n}_\text{FF} \cdot \ma
 ```
 and the Beavers-Joseph-Saffman condition
 ```math
-\mathbf{u}_\text{FF} \cdot \mathbf{\tau}
-= -\frac{\sqrt{\mu k}}{\mu \alpha} 2 \epsilon(\mathbf{u}_\text{FF}) \mathbf{n}_\text{FF} \cdot \mathbf{\tau}.
+\mathbf{u}_\text{FF} \cdot \boldsymbol{\tau}
+= -\frac{\sqrt{\mu k}}{\mu \alpha} 2 \epsilon(\mathbf{u}_\text{FF}) \mathbf{n}_\text{FF} \cdot \boldsymbol{\tau}.
 ```
 The interface condition for the normal fluxes is realized weakly via a Lagrange multiplier ``\lambda``
 that only lives on the interface.
@@ -58,7 +58,7 @@ The bilinearforms read
 ```math
 \begin{aligned}
 a_1(\mathbf{u}_\text{FF},\mathbf{v}_\text{FF}) & := 2\mu (\epsilon(\mathbf{u}_\text{FF}), \epsilon(\mathbf{v}_\text{FF}))_{L^2(\Omega_\text{FF})}
-+ \frac{αμ}{\sqrt{μk}} (\mathbf{u}_\text{FF} \cdot \mathbf{\tau},\mathbf{v}_\text{FF} \cdot \mathbf{\tau})_{L^2(\Gamma)}\\
++ \frac{αμ}{\sqrt{μk}} (\mathbf{u}_\text{FF} \cdot \boldsymbol{\tau},\mathbf{v}_\text{FF} \cdot \boldsymbol{\tau})_{L^2(\Gamma)}\\
 a_2(\mathbf{u}_\text{PM}, \mathbf{v}_\text{PM}) & := (\mathbf{u}_\text{PM}, \mathbf{v}_\text{PM})_{L^2(\Omega_\text{PM})}\\
 b_1(q_\text{FF},\mathbf{v}_\text{FF}) & := -(\mathrm{div} \mathbf{v}_\text{FF}, q_\text{FF})_{L^2(\Omega_\text{FF})}\\
 b_2(q_\text{PM},\mathbf{v}_\text{PM}) & := -(\mathrm{div} \mathbf{v}_\text{PM}, q_\text{PM})_{L^2(\Omega_\text{PM})}\\

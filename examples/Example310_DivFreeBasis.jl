@@ -3,12 +3,12 @@
 # 310 : Div-free RT0 basis
 ([source code](@__SOURCE_URL__))
 
-This example computes the best-approximation ``\mathbf{\psi}_h`` of a divergence-free velocity
-``\mathbf{u} = \mathrm{curl} \mathbf{\psi}`` by solving
-for a curl-potential ``\mathbf{\phi}_h \in N_0`` with
+This example computes the best-approximation ``\boldsymbol{\psi}_h`` of a divergence-free velocity
+``\mathbf{u} = \mathrm{curl} \boldsymbol{\psi}`` by solving
+for a curl-potential ``\boldsymbol{\phi}_h \in N_0`` with
 ```math
 \begin{aligned}
-(\mathrm{curl} \mathbf{\phi}_h, \mathrm{curl} \mathbf{\theta}_h) & = (\mathbf{u}, \mathrm{curl} \mathbf{\theta}_h) \quad \text{for all } \mathbf{\theta} \in N_0
+(\mathrm{curl} \boldsymbol{\phi}_h, \mathrm{curl} \boldsymbol{\theta}_h) & = (\mathbf{u}, \mathrm{curl} \boldsymbol{\theta}_h) \quad \text{for all } \boldsymbol{\theta} \in N_0
 \end{aligned}
 ```
 Here, ``N_0`` denotes the lowest-order Nedelec space which renders the problem ill-posed unless one selects

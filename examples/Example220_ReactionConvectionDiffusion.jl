@@ -5,11 +5,11 @@
 
 This example computes the solution of some convection-diffusion problem
 ```math
--\nu \Delta u + \mathbf{\beta} \cdot \nabla u + \alpha u = f \quad \text{in } \Omega
+-\nu \Delta u + \boldsymbol{\beta} \cdot \nabla u + \alpha u = f \quad \text{in } \Omega
 ```
-with some diffusion coefficient  ``\nu``, some vector-valued function  ``\mathbf{\beta}``, some scalar-valued function ``\alpha`` and inhomogeneous Dirichlet boundary data.
+with some diffusion coefficient  ``\nu``, some vector-valued function  ``\boldsymbol{\beta}``, some scalar-valued function ``\alpha`` and inhomogeneous Dirichlet boundary data.
 
-We prescribe an analytic solution with ``\mathbf{\beta} := (1,0)`` and ``\alpha = 0.1`` and check the L2 and H1 error convergence of the method on a series of uniformly refined meshes.
+We prescribe an analytic solution with ``\boldsymbol{\beta} := (1,0)`` and ``\alpha = 0.1`` and check the L2 and H1 error convergence of the method on a series of uniformly refined meshes.
 We also compare with the error of a simple nodal interpolation and plot the solution and the norm of its gradient.
 
 For small ``\nu``, the convection term dominates and pollutes the accuracy of the method. For demonstration some

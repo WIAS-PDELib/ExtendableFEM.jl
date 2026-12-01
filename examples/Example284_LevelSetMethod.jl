@@ -3,7 +3,7 @@
 # 284 : Level Set Method
 ([source code](@__SOURCE_URL__))
 
-This example studies the level-set method of some level function ``\mathbf{\phi}`` convected in time via the equation
+This example studies the level-set method of some level function ``\boldsymbol{\phi}`` convected in time via the equation
 ```math
 \begin{aligned}
 \phi_t + \mathbf{u} \cdot \nabla \phi & = 0.
