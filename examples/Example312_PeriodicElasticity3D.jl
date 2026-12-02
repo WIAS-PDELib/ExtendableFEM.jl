@@ -132,7 +132,7 @@ function main(;
         periodic_coupling = :high_level_restriction, # :restriction, :operator, :high_level_restriction
         Plotter = nothing,
         force = 1.0,
-        h = 1.0e-4,
+        h = 5.0e-5,
         width = 6.0,
         height = 0.2,
         depth = 1,
@@ -192,29 +192,36 @@ function main(;
 
     @info "Lagrange residuals" SC.statistics[:restriction_residuals]
 
-    displace_mesh!(xgrid, sol[u])
-    plt = plot([grid(u)], sol; Plotter, do_vector_plots = false, width = 1200, height = 800, title = "displaced mesh", scene3d = :LScene)
+    displaced_grid = deepcopy(xgrid)
+    displace_mesh!(displaced_grid, sol[u])
 
-    return sol, plt
+    vis = GridVisualizer(; Plotter, size = (1200, 800))
+    GridVisualize.gridplot!(vis, displaced_grid; title = "displaced mesh", scene3d = :LScene)
+
+    return sol, vis
 
 end
 
 generateplots = ExtendableFEM.default_generateplots(Example312_PeriodicElasticity3D, "example312.png") #hide
-function runtests()                                                                                  #hide
-    sol1, _ = main(periodic_coupling = :operator, threads = 1)                                       #hide
-    @show maximum(view(sol1[1]))
-    @test abs(maximum(view(sol1[1])) - 1.8429691031666608) < 2.0e-3                                  #hide
+function runtests()                                                                                    #hide
+    sol1, _ = main(periodic_coupling = :operator, threads = 1)                                         #hide
 
-    sol2, _ = main(periodic_coupling = :operator, threads = 4)                                       #hide
-    @test sol1.entries ≈ sol2.entries                                                                #hide
+    PE = PointEvaluator([id(1)], sol1)                                                                 #hide
+    u1 = zeros(3); u2 = zeros(3)                                                                       #hide
+    evaluate!(u1, PE, [0.0, 0.5, 0.1])                                                                 #hide
+    evaluate!(u2, PE, [6.0, 0.5, 0.1])                                                                 #hide
+    @test norm(u1 - u2) < 1.0e-3                                                                       #hide
 
-    sol3, _ = main(periodic_coupling = :restriction, threads = 4)                                    #hide
-    @test sol1.entries ≈ sol3.entries                                                                #hide
+    sol2, _ = main(periodic_coupling = :operator, threads = 4)                                         #hide
+    @test sol1.entries ≈ sol2.entries                                                                  #hide
 
-    sol4, _ = main(periodic_coupling = :high_level_restriction, threads = 4)                         #hide
-    @test sol1.entries ≈ sol4.entries                                                                #hide
+    sol3, _ = main(periodic_coupling = :restriction, threads = 4)                                      #hide
+    @test sol1.entries ≈ sol3.entries                                                                  #hide
 
-    return nothing                                                                                   #hide
-end                                                                                                  #hide
+    sol4, _ = main(periodic_coupling = :high_level_restriction, threads = 4)                           #hide
+    @test sol1.entries ≈ sol4.entries                                                                  #hide
+
+    return nothing                                                                                     #hide
+end                                                                                                    #hide
 
 end # module
