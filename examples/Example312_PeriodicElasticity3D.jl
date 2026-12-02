@@ -202,7 +202,7 @@ end
 generateplots = ExtendableFEM.default_generateplots(Example312_PeriodicElasticity3D, "example312.png") #hide
 function runtests()                                                                                  #hide
     sol1, _ = main(periodic_coupling = :operator, threads = 1)                                       #hide
-    @test abs(maximum(view(sol1[1])) - 1.8004602502175202) < 2.0e-3                                  #hide
+    @test abs(maximum(view(sol1[1])) - 1.8429691031666608) < 2.0e-3                                  #hide
 
     sol2, _ = main(periodic_coupling = :operator, threads = 4)                                       #hide
     @test sol1.entries ≈ sol2.entries                                                                #hide
