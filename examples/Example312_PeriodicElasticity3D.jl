@@ -117,11 +117,11 @@ function create_grid(; h, height, width, depth)
     facet!(builder, [c01, b03, b13, c11])
 
     cellregion!(builder, 1)
-    maxvolume!(builder, h)
+    ## finer grid on the left half to make the periodic coupling non-trivial
+    maxvolume!(builder, 0.3 * h)
     regionpoint!(builder, width / 3, depth / 2, height / 2)
     cellregion!(builder, 2)
-    ## finer grid on the right half to make the periodic coupling non-trivial
-    maxvolume!(builder, 0.3 * h)
+    maxvolume!(builder, h)
     regionpoint!(builder, 2 * width / 3, depth / 2, height / 2)
 
     return simplexgrid(builder)
