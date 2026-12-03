@@ -100,11 +100,11 @@ function create_grid(; h, height, width, depth)
     facet!(builder, [c01, b03, b13, c11])
 
     cellregion!(builder, 1)
-    maxvolume!(builder, h)
+    # finer grid on the left half to make the periodic coupling non-trivial
+    maxvolume!(builder, 0.3 * h)
     regionpoint!(builder, width / 3, depth / 2, height / 2)
     cellregion!(builder, 2)
-    # finer grid on the right half to make the periodic coupling non-trivial
-    maxvolume!(builder, 0.3 * h)
+    maxvolume!(builder, h)
     regionpoint!(builder, 2 * width / 3, depth / 2, height / 2)
 
     return simplexgrid(builder)
@@ -115,7 +115,7 @@ function main(;
         periodic_coupling = :high_level_restriction, # :restriction, :operator, :high_level_restriction
         Plotter = nothing,
         force = 1.0,
-        h = 1.0e-4,
+        h = 5.0e-5,
         width = 6.0,
         height = 0.2,
         depth = 1,
@@ -172,10 +172,13 @@ function main(;
 
     @info &quot;Lagrange residuals&quot; SC.statistics[:restriction_residuals]
 
-    displace_mesh!(xgrid, sol[u])
-    plt = plot([grid(u)], sol; Plotter, do_vector_plots = false, width = 1200, height = 800, title = &quot;displaced mesh&quot;, scene3d = :LScene)
+    displaced_grid = deepcopy(xgrid)
+    displace_mesh!(displaced_grid, sol[u])
 
-    return sol, plt
+    vis = GridVisualizer(; Plotter, size = (1200, 800))
+    GridVisualize.gridplot!(vis, displaced_grid; title = &quot;displaced mesh&quot;, scene3d = :LScene)
+
+    return sol, vis
 
 end
 
@@ -184,4 +187,5 @@ end
 
 
 
-end # module</code></pre><hr/><p><em>This page was generated using <a href="https://github.com/fredrikekre/Literate.jl">Literate.jl</a>.</em></p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../Example310_DivFreeBasis/">« Example310_DivFreeBasis</a><a class="docs-footer-nextpage" href="../Example313_PeriodicPoisson/">Example313_PeriodicPoisson »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Tuesday 1 December 2026 18:11">Tuesday 1 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+
+end # module</code></pre><hr/><p><em>This page was generated using <a href="https://github.com/fredrikekre/Literate.jl">Literate.jl</a>.</em></p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../Example310_DivFreeBasis/">« Example310_DivFreeBasis</a><a class="docs-footer-nextpage" href="../Example313_PeriodicPoisson/">Example313_PeriodicPoisson »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Thursday 3 December 2026 11:41">Thursday 3 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
