@@ -4,6 +4,7 @@
 ## v1.14.0
 
 ### Added
+  - new function `get_periodic_mortar_coupling_matrix` for periodic coupling of non-matching boundaries via a mortar condition: the moments of the jump across the interface are preserved against the piecewise polynomial trace space (H1P1/H1P2) of the same order as the FE space on the mortar side (implemented by replacing the nodal interpolator of an `ON_BFACES` space with a moment-based `MortarPqInterpolator`); usable as a drop-in replacement for `get_periodic_coupling_matrix` with `CoupledDofsRestriction`/`CombineDofs`, see the new `:mortar` variant in `Example312_PeriodicElasticity3D`
   - new example `Example255_AdaptiveStokesProblem`: adaptive Stokes flow on an L-shaped domain with Bernardi-Raugel velocity / piecewise constant pressure, comparing a pressure-robust (reconstructed) load term and error estimator against their non-reconstructed counterparts
   - `ItemIntegrator` can now be constructed without operator arguments (`ItemIntegrator(kernel!; resultdim = ..., quadorder = ...)`) for kernels that are fully defined in terms of `qpinfo`. Since nothing can be inferred in this case, `resultdim` and `quadorder` must be given explicitly, and the assembly grid is taken from the solution passed to `evaluate`/`evaluate!`
   - new example `Example261_AxisymmetricStokesReconstruction`: axisymmetric Stokes flow comparing weighted RT0/BDM1 reconstruction operators of the load term against a standard Galerkin discretization

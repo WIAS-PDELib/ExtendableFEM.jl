@@ -129,7 +129,7 @@ end
 
 function main(;
         order = 1,
-        periodic_coupling = :high_level_restriction, # :restriction, :operator, :high_level_restriction
+        periodic_coupling = :high_level_restriction, # :restriction, :operator, :high_level_restriction, :mortar
         Plotter = nothing,
         force = 1.0,
         h = 5.0e-5,
@@ -178,10 +178,14 @@ function main(;
             y[1] = width - x[1]
             return nothing
         end
-        @showtime coupling_matrix = get_periodic_coupling_matrix(FES, reg_left, reg_right, target2source!; parallel = threads > 1, threads)
+        if periodic_coupling == :mortar
+            coupling_matrix = get_periodic_mortar_coupling_matrix(FES, reg_left, reg_right, target2source!)
+        else
+            @showtime coupling_matrix = get_periodic_coupling_matrix(FES, reg_left, reg_right, target2source!; parallel = threads > 1, threads)
+        end
         if periodic_coupling == :restriction
             assign_restriction!(PD, CoupledDofsRestriction(coupling_matrix))
-        else # :operator
+        else # :operator, :mortar
             assign_operator!(PD, CombineDofs(u, u, coupling_matrix; kwargs...))
         end
     end
@@ -220,6 +224,11 @@ function runtests()                                                             
 
     sol4, _ = main(periodic_coupling = :high_level_restriction, threads = 4)                           #hide
     @test sol1.entries ≈ sol4.entries                                                                  #hide
+
+    sol5, _ = main(periodic_coupling = :mortar, threads = 1)                                           #hide
+    # the mortar coupling is a different (moment-conserving) coupling condition on this
+    # non-matching grid, so the solution only differs by the coupling inconsistency error
+    @test norm(sol1.entries - sol5.entries) / norm(sol1.entries) < 1.0e-2                              #hide
 
     return nothing                                                                                     #hide
 end                                                                                                    #hide
