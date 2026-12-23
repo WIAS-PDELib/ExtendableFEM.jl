@@ -140,6 +140,9 @@ export tmul!
 include("mortar_coupling.jl")
 export get_periodic_mortar_coupling_matrix
 
+include("dualmortar_coupling.jl")
+export get_periodic_dualmortar_coupling_matrix
+
 include("tensors.jl")
 export TensorDescription
 export TDScalar
